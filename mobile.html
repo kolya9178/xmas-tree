@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>Merry Christmas · 手机版</title>
+<meta name="description" content="手机版 3D 圣诞树：单指旋转、双指缩放、点击挂饰，NastelBom 原声《We Wish You a Merry Christmas》。">
+<meta name="theme-color" content="#04070f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Merry Christmas">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23f3d194' d='M50 4 61.8 35.5 95 38.8 69.6 60.3 77.3 93 50 74.4 22.7 93l7.7-32.7L5 38.8l33.2-3.3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mobile.css">
+<script>window.__FORCE_MOBILE__ = true;</script>
+</head>
+<body class="mobile-edition">
+<div id="scene-root"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="ui" class="mobile-ui">
+    <header class="masthead m-masthead">
+        <div class="brand">
+            <span class="brand-mark">✶</span>
+            <span>NOËL</span>
+        </div>
+        <div class="m-top-actions">
+            <button class="m-sound" id="m-sound" type="button" aria-pressed="false" aria-label="开关背景音乐">
+                <svg class="m-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.1L12 5.4v13.2L7.1 14.6H4z" fill="currentColor"/><path d="M15.3 9.1a3.9 3.9 0 0 1 0 5.8M17.9 6.4a7.6 7.6 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                <svg class="m-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.1L12 5.4v13.2L7.1 14.6H4z" fill="currentColor"/><path d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <div class="m-badge">3D · MOBILE</div>
+        </div>
+    </header>
+
+    <section class="m-hero" aria-label="Merry Christmas">
+        <p class="eyebrow">A LITTLE WINTER WONDERLAND</p>
+        <h1>Merry Christmas</h1>
+        <p class="m-sub">轻触挂饰，听见冬天。</p>
+    </section>
+
+    <div class="m-hint" id="m-hint">
+        <span class="m-hint-mark">✦</span>
+        拖动旋转 · 双指缩放 · 轻点挂饰
+    </div>
+
+    <p class="toast m-toast" id="toast" role="status" aria-live="polite"></p>
+
+    <div class="m-wish" id="m-wish">
+        <button class="m-wish-fab" id="wish-fab" type="button" aria-label="写一句祝福" aria-expanded="false" aria-controls="wish-form">
+            <span class="m-wish-fab-star" aria-hidden="true">✦</span>
+            <span class="m-wish-fab-text">写祝福</span>
+        </button>
+        <form class="wish-form m-wish-form" id="wish-form" autocomplete="off" novalidate>
+            <span class="wish-star" aria-hidden="true">✦</span>
+            <input class="wish-input" id="wish-input" type="text" maxlength="24" placeholder="写一句祝福，让它变成星火…" aria-label="写一句圣诞祝福" enterkeyhint="send" autocapitalize="off" spellcheck="false">
+            <button class="wish-send" id="wish-send" type="submit" aria-label="送出祝福">
+                <span>许愿</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="wish-count" id="wish-count">写下祝福，它会变成星火</span>
+        </form>
+    </div>
+
+    <div class="m-dock" role="group" aria-label="场景控制">
+        <button class="m-btn is-on" id="snow-btn" type="button" aria-pressed="true" aria-label="开关飘雪">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 5.4 9.9 3.3M12 5.4l2.1-2.1M12 18.6l-2.1 2.1M12 18.6l2.1 2.1M5.4 12 3.3 9.9M5.4 12l-2.1 2.1M18.6 12l2.1-2.1M18.6 12l2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span>雪</span>
+        </button>
+        <button class="m-btn is-on" id="lights-btn" type="button" aria-pressed="true" aria-label="切换灯串模式">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 0 5 4 8 4s3-4 8-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="9" r="1.5" fill="currentColor"/><circle cx="12" cy="12.5" r="1.5" fill="currentColor"/><circle cx="17" cy="9" r="1.5" fill="currentColor"/><path d="M7 10.5v4M12 14v4.5M17 10.5v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span>灯</span>
+        </button>
+        <button class="m-btn is-on" id="rotate-btn" type="button" aria-pressed="true" aria-label="开关自动旋转">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M20 4v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>环绕</span>
+        </button>
+        <button class="m-btn" id="fullscreen-btn" type="button" aria-label="切换全屏" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>全屏</span>
+        </button>
+    </div>
+</main>
+
+<div class="loader" id="loader">
+    <div class="loader-star" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 4 61.8 35.5 95 38.8 69.6 60.3 77.3 93 50 74.4 22.7 93l7.7-32.7L5 38.8l33.2-3.3z"/></svg>
+    </div>
+    <p class="loader-title">LIGHTING THE TREE</p>
+    <p class="loader-sub">正在点亮圣诞树…</p>
+</div>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#04070f;color:#f4dfb2;font-family:serif;z-index:99">请开启 JavaScript，圣诞树才能亮起来。</p></noscript>
+
+<audio id="bg-music" src="assets/we-wish-you-a-merry-christmas-nastelbom.mp3" preload="auto" loop></audio>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/CopyShader.js"></script>
+<script src="vendor/LuminosityHighPassShader.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/UnrealBloomPass.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/RoomEnvironment.js"></script>
+<script src="main.js"></script>
+<script src="mobile.js"></script>
+</body>
+</html>

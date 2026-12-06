@@ -1,0 +1,25 @@
+{
+    "name": "Merry Christmas · 3D",
+    "short_name": "Merry Christmas",
+    "description": "一棵可以转动的 3D 圣诞树，落雪、星光与 NastelBom 原声。",
+    "start_url": "./mobile.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#03060e",
+    "theme_color": "#04070f",
+    "icons": [
+        {
+            "src": "assets/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
